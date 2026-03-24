@@ -13,7 +13,7 @@
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Default server port (override with -Dcargo.servlet.port=XXXX) -->
+        <!-- Default server port (override with: mvn clean package cargo:run -Dcargo.servlet.port=XXXX) -->
         <cargo.servlet.port>9090</cargo.servlet.port>
     </properties>
 
@@ -88,7 +88,7 @@
                     <configuration>
                         <properties>
                             <!-- Default port 9090 to avoid conflicts with other apps on 8080.
-                                 Override with: mvn cargo:run -Dcargo.servlet.port=XXXX -->
+                                 Override with: mvn clean package cargo:run -Dcargo.servlet.port=XXXX -->
                             <cargo.servlet.port>${cargo.servlet.port}</cargo.servlet.port>
                         </properties>
                     </configuration>
