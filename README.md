@@ -197,6 +197,22 @@ learning-logs-web-jsp-security-tutorial/
 
 ## Key Concepts
 
+### Authentication vs Authorization
+
+These two terms sound similar but mean very different things:
+
+| | Authentication | Authorization |
+|---|---------------|---------------|
+| **Question** | **Who are you?** | **What can you do?** |
+| **Action** | Verify identity (login/register) | Check permissions (access control) |
+| **Example** | Username + password → "You are Sandesh" | "Can Sandesh access this page?" |
+
+**Authentication always comes first** — you must know who the user is before you can decide what they're allowed to do.
+
+**Week 5 focuses on authentication:**
+- **This tutorial** — Registration (storing user credentials securely with BCrypt)
+- **Workshop** — Login (verifying credentials against the stored hash)
+
 ### BCrypt Hashing
 
 BCrypt is a **one-way hash function** — you can hash a password, but you can never reverse it back to the original. It automatically generates a random **salt** (16 bytes) and embeds it in the hash output, so no separate salt storage is needed.
