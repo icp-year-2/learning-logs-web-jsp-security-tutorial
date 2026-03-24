@@ -250,6 +250,37 @@ When validation fails and the servlet **forwards** back to `register.jsp`, the o
 | Data | `${param.xxx}` preserved, error attribute available | Everything lost (fresh page) |
 | Pattern | Show errors + typed values | Post-Redirect-Get (prevents double-submit) |
 
+### Why Is `userId` Hardcoded to 1?
+
+You'll notice this in `TopicServlet.java` (doPost "add" action):
+
+```java
+Topic newTopic = new Topic(topicName.trim());
+newTopic.setUserId(1);  // Hardcoded userId=1 until session management in Week 7
+boolean success = topicDao.insertTopic(newTopic);
+```
+
+This means **every topic created goes to user 1** (`testuser`), even if you registered a new account. Why? Because the app doesn't know **who is using it** yet — there's no login session.
+
+Registration works correctly — your new user is stored in the `users` table with a properly hashed password. But without a session, the app has no way to know which user is making the request. The hardcoded `1` is a **placeholder** to satisfy the `user_id` foreign key constraint in the `topics` table.
+
+This gets fixed across the next weeks:
+
+| Week | What's Added | What's Still Missing |
+|------|-------------|---------------------|
+| **5 (tutorial)** | Register users into the database | No login, no session |
+| **5 (workshop)** | `LoginServlet` doPost — verify password with BCrypt | No session yet |
+| **7** | `HttpSession` — track who's logged in | Everything connected |
+
+In Week 7, the hardcoded line becomes:
+
+```java
+int userId = (int) request.getSession().getAttribute("userId");
+newTopic.setUserId(userId);
+```
+
+> **Takeaway:** Week 5 builds the **user storage** layer (register + hash). The **user identity** layer (login + session) comes later. Until then, `userId = 1` keeps the app functional.
+
 ---
 
 ## Database Setup
