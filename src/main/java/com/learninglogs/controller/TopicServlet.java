@@ -92,9 +92,10 @@ public class TopicServlet extends HttpServlet {
                 return;
             }
 
+            // UPDATED for Week 5 — create Topic and set userId before insert
+            // Week 4 was: topicDao.insertTopic(new Topic(topicName.trim()))
             Topic newTopic = new Topic(topicName.trim());
-            // Hardcoded userId=1 until session management in Week 7
-            newTopic.setUserId(1);
+            newTopic.setUserId(1);  // Hardcoded userId=1 until session management in Week 7
             boolean success = topicDao.insertTopic(newTopic);
 
             if (!success) {

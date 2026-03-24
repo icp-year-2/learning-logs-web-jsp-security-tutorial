@@ -12,8 +12,15 @@ import java.util.ArrayList;
 /**
  * Topic DAO Implementation — JDBC operations for topics.
  * Complete from Week 2: insertTopic, fetchAllTopics, findTopicByName.
- * Week 4 adds: findTopicById, updateTopic, deleteTopic.
- * Week 5 adds: userId support in insertTopic and all Topic constructors.
+ * Week 4 adds: findTopicById, updateTopic, deleteTopic, searchTopics.
+ *
+ * Week 5 changes:
+ *   - insertTopic: SQL now includes user_id column
+ *     Week 4 was: INSERT INTO topics (name) VALUES (?)
+ *     Week 5 is:  INSERT INTO topics (name, user_id) VALUES (?, ?)
+ *   - All Topic constructors: now include rs.getInt("user_id")
+ *     Week 4 was: new Topic(id, name, createdAt, updatedAt)
+ *     Week 5 is:  new Topic(id, name, userId, createdAt, updatedAt)
  */
 public class TopicDaoImpl implements TopicDao {
 
@@ -27,10 +34,12 @@ public class TopicDaoImpl implements TopicDao {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
+            // UPDATED for Week 5 — added user_id column
+            // Week 4 was: INSERT INTO topics (name) VALUES (?)
             String sql = "INSERT INTO topics (name, user_id) VALUES (?, ?)";
             PreparedStatement statement = conn.prepareStatement(sql);
             statement.setString(1, topic.getName());
-            statement.setInt(2, topic.getUserId());
+            statement.setInt(2, topic.getUserId());  // NEW for Week 5
             statement.executeUpdate();
             return true;
         } catch (SQLException e) {
@@ -51,10 +60,12 @@ public class TopicDaoImpl implements TopicDao {
             PreparedStatement statement = conn.prepareStatement(sql);
             ResultSet rs = statement.executeQuery();
             while (rs.next()) {
+                // UPDATED for Week 5 — added rs.getInt("user_id")
+                // Week 4 was: new Topic(id, name, createdAt, updatedAt)
                 Topic topic = new Topic(
                     rs.getInt("id"),
                     rs.getString("name"),
-                    rs.getInt("user_id"),
+                    rs.getInt("user_id"),       // NEW for Week 5
                     rs.getTimestamp("created_at"),
                     rs.getTimestamp("updated_at")
                 );
@@ -78,10 +89,11 @@ public class TopicDaoImpl implements TopicDao {
             statement.setString(1, name);
             ResultSet rs = statement.executeQuery();
             if (rs.next()) {
+                // UPDATED for Week 5 — added rs.getInt("user_id")
                 return new Topic(
                     rs.getInt("id"),
                     rs.getString("name"),
-                    rs.getInt("user_id"),
+                    rs.getInt("user_id"),       // NEW for Week 5
                     rs.getTimestamp("created_at"),
                     rs.getTimestamp("updated_at")
                 );
@@ -104,10 +116,11 @@ public class TopicDaoImpl implements TopicDao {
             statement.setInt(1, id);
             ResultSet rs = statement.executeQuery();
             if (rs.next()) {
+                // UPDATED for Week 5 — added rs.getInt("user_id")
                 return new Topic(
                     rs.getInt("id"),
                     rs.getString("name"),
-                    rs.getInt("user_id"),
+                    rs.getInt("user_id"),       // NEW for Week 5
                     rs.getTimestamp("created_at"),
                     rs.getTimestamp("updated_at")
                 );
@@ -168,10 +181,11 @@ public class TopicDaoImpl implements TopicDao {
             statement.setString(1, "%" + keyword + "%");
             ResultSet rs = statement.executeQuery();
             while (rs.next()) {
+                // UPDATED for Week 5 — added rs.getInt("user_id")
                 Topic topic = new Topic(
                     rs.getInt("id"),
                     rs.getString("name"),
-                    rs.getInt("user_id"),
+                    rs.getInt("user_id"),       // NEW for Week 5
                     rs.getTimestamp("created_at"),
                     rs.getTimestamp("updated_at")
                 );

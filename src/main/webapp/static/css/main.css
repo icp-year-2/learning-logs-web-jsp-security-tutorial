@@ -16,7 +16,8 @@
  *   │  .footer   (dark background)         │  ← pushed to bottom
  *   └──────────────────────────────────────┘
  *
- * Complete from Week 3. No changes needed.
+ * Complete from Week 3.
+ * Week 5 adds: --color-primary and --color-bg variables (used by auth.css).
  */
 
 :root {
@@ -30,6 +31,8 @@
     --color-button-border: #333;
     --color-button-hover-bg: #333;
     --color-button-delete: rgba(255, 0, 0);
+    --color-primary: #222;              /* NEW for Week 5 — used by auth.css */
+    --color-bg: #f4f4f4;                /* NEW for Week 5 — used by auth.css */
 }
 
 * {
