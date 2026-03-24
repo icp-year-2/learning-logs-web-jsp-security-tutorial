@@ -56,6 +56,21 @@ These files are **provided and complete** — no changes needed:
 | CSS | `main.css`, `topic-list.css`, `topic-add.css`, `entry-list.css`, `entry-add.css`, `auth.css` (new) | Provided |
 | SQL | `learninglog.sql` (updated), `seed.sql` (updated) | Provided |
 
+### What Changed from Week 4
+
+Several provided files were **updated** for Week 5 to support user-topic relationships. Look for `// NEW for Week 5` and `// UPDATED for Week 5` comments in the code.
+
+| File | What Changed | Week 4 → Week 5 |
+|------|-------------|-----------------|
+| `Topic.java` | Added `userId` field | New field `private int userId`, updated constructor to include userId parameter, added `getUserId()`/`setUserId()` |
+| `TopicDaoImpl.java` | INSERT includes `user_id`, constructors updated | `INSERT INTO topics (name)` → `INSERT INTO topics (name, user_id)`. All `new Topic(...)` calls now include `rs.getInt("user_id")` |
+| `TopicServlet.java` | doPost "add" sets userId | `topicDao.insertTopic(new Topic(name))` → creates Topic, sets `userId=1`, then inserts. Hardcoded until session in Week 7 |
+| `main.css` | Two new CSS variables | Added `--color-primary` and `--color-bg` (used by the new `auth.css`) |
+| `learninglog.sql` | New `users` table, `topics` updated | NEW: `users` table with username/email/password(BCrypt). UPDATED: `topics` adds `user_id INT NOT NULL` with foreign key to `users(id)` |
+| `seed.sql` | Default user added, topics updated | NEW: inserts `testuser` with BCrypt-hashed password. UPDATED: topic inserts include `user_id=1` |
+
+> **Tip:** Each updated file has inline comments showing exactly what the Week 4 version looked like, so you can compare.
+
 ---
 
 ## What You'll Build
