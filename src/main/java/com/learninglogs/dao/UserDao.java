@@ -44,7 +44,4 @@ public interface UserDao {
     //   User findByEmail(String email);
     //
     // ============================================================
-    boolean insertUser(User user);
-    User findByUsername(String username);
-    User findByEmail(String email);
 }

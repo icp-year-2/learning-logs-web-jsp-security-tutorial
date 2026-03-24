@@ -20,8 +20,7 @@
        <%@ page contentType="text/html;charset=UTF-8" language="java" %>
        <%@ taglib prefix="c" uri="jakarta.tags.core" %>
      ============================================================ --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%-- TODO 4: Add JSP directives here --%>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -62,21 +61,7 @@
                <h1>Learning Logs</h1>
              </div>
        ============================================================ --%>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Learning Log — Register</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/main.css" />
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/auth.css" />
-  </head>
-
-  <body>
-    <div class="auth-page">
-
-      <div class="auth-header">
-        <img src="${pageContext.request.contextPath}/static/images/book.png" alt="LL" />
-        <h1>Learning Logs</h1>
-      </div>
+  <%-- TODO 5: Add head section and auth header here --%>
 
       <%-- ============================================================
            TODO 6: Registration Form
@@ -139,29 +124,6 @@
                </form>
              </div>
            ============================================================ --%>
-      <div class="auth-form">
-        <form action="${pageContext.request.contextPath}/register" method="post">
-          <h2>Register</h2>
+      <%-- TODO 6: Add registration form here --%>
 
-          <c:if test="${not empty error}">
-            <p class="error">${error}</p>
-          </c:if>
-
-          <input type="text" name="username" placeholder="Username"
-                 value="${param.username}" required />
-          <input type="email" name="email" placeholder="Email"
-                 value="${param.email}" required />
-          <input type="password" name="password" placeholder="Password" required />
-          <input type="password" name="cpassword" placeholder="Confirm Password" required />
-
-          <button type="submit">Register</button>
-
-          <p class="link">Already have an account?
-            <a href="${pageContext.request.contextPath}/login">Log in</a>
-          </p>
-        </form>
-      </div>
-
-    </div>
-  </body>
 </html>

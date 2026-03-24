@@ -60,16 +60,6 @@ import java.io.IOException;
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 
-    private final UserDao userDao = new UserDaoImpl();
-
-    @Override
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
-            throws ServletException, IOException {
-        request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-               .forward(request, response);
-    }
-
     // ============================================================
     // TODO 8: doPost — Extract Parameters + Validate
     // ============================================================
@@ -134,107 +124,77 @@ public class RegisterServlet extends HttpServlet {
     //   }
     //
     // ============================================================
+
+    // ============================================================
+    // TODO 9: Hash Password + Create User Object
+    // ============================================================
+    // Now that validation passed, hash the password and create
+    // a User object ready for database insertion.
+    //
+    // Steps:
+    //   1. Hash the password using PasswordUtil.getHashPassword()
+    //   2. Create a new User object with username, email, and
+    //      the HASHED password (never store plaintext!)
+    //
+    // CONCEPT: This is where lecture theory meets code. The BCrypt
+    // hash includes a random salt, so even if two users have the
+    // same password, their hashes will be different. The hash is
+    // a 60-character string like: $2a$10$N9qo8uLO...
+    //
+    // The complete code:
+    //
+    //   String hashedPassword = PasswordUtil.getHashPassword(password);
+    //   User user = new User(username, email, hashedPassword);
+    //
+    // ============================================================
+
+    // ============================================================
+    // TODO 10: Insert User + Handle Result
+    // ============================================================
+    // Insert the user into the database and handle the result.
+    //
+    // Steps:
+    //   1. Call userDao.insertUser(user)
+    //   2. If it returns false (duplicate username/email):
+    //      - Set error message
+    //      - Forward back to register.jsp
+    //      - Return (stop processing)
+    //   3. If successful:
+    //      - Redirect to the login page
+    //
+    // CONCEPT: Same Forward vs Redirect pattern as TopicServlet:
+    // - Forward on ERROR → keeps the request (error message + typed values)
+    // - Redirect on SUCCESS → Post-Redirect-Get pattern (prevents
+    //   double-submit if user refreshes the page)
+    //
+    // The complete code:
+    //
+    //   boolean success = userDao.insertUser(user);
+    //
+    //   if (!success) {
+    //       request.setAttribute("error", "Username or email already exists.");
+    //       request.getRequestDispatcher("/WEB-INF/views/register.jsp")
+    //              .forward(request, response);
+    //       return;
+    //   }
+    //
+    //   response.sendRedirect(request.getContextPath() + "/login");
+    //
+    // ============================================================
+
+    private final UserDao userDao = new UserDaoImpl();
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+        // TODO 7: Forward to register.jsp
+    }
+
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
-
-        String username = request.getParameter("username");
-        String email = request.getParameter("email");
-        String password = request.getParameter("password");
-        String confirmPassword = request.getParameter("cpassword");
-
-        StringBuilder errors = new StringBuilder();
-
-        if (ValidationUtil.isNullOrEmpty(username)
-                || !ValidationUtil.isAlphanumericStartingWithLetter(username)
-                || username.length() < 5) {
-            errors.append("Username must be alphanumeric, start with a letter, and be at least 5 characters. ");
-        }
-        if (!ValidationUtil.isValidEmail(email)) {
-            errors.append("Invalid email format. ");
-        }
-        if (!ValidationUtil.isValidPassword(password)) {
-            errors.append("Password must be 8+ characters with uppercase, number, and symbol. ");
-        }
-        if (!ValidationUtil.doPasswordsMatch(password, confirmPassword)) {
-            errors.append("Passwords do not match. ");
-        }
-
-        if (!errors.isEmpty()) {
-            request.setAttribute("error", errors.toString().trim());
-            request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-                   .forward(request, response);
-            return;
-        }
-
-        // ============================================================
-        // TODO 9: Hash Password + Create User Object
-        // ============================================================
-        // Now that validation passed, hash the password and create
-        // a User object ready for database insertion.
-        //
-        // Steps:
-        //   1. Hash the password using PasswordUtil.getHashPassword()
-        //   2. Create a new User object with username, email, and
-        //      the HASHED password (never store plaintext!)
-        //
-        // CONCEPT: This is where lecture theory meets code. The BCrypt
-        // hash includes a random salt, so even if two users have the
-        // same password, their hashes will be different. The hash is
-        // a 60-character string like: $2a$10$N9qo8uLO...
-        //
-        // The complete code:
-        //
-        //   String hashedPassword = PasswordUtil.getHashPassword(password);
-        //   User user = new User(username, email, hashedPassword);
-        //
-        // ============================================================
-        String hashedPassword = PasswordUtil.getHashPassword(password);
-        User user = new User(username, email, hashedPassword);
-
-        // ============================================================
-        // TODO 10: Insert User + Handle Result
-        // ============================================================
-        // Insert the user into the database and handle the result.
-        //
-        // Steps:
-        //   1. Call userDao.insertUser(user)
-        //   2. If it returns false (duplicate username/email):
-        //      - Set error message
-        //      - Forward back to register.jsp
-        //      - Return (stop processing)
-        //   3. If successful:
-        //      - Redirect to the login page
-        //
-        // CONCEPT: Same Forward vs Redirect pattern as TopicServlet:
-        // - Forward on ERROR → keeps the request (error message + typed values)
-        // - Redirect on SUCCESS → Post-Redirect-Get pattern (prevents
-        //   double-submit if user refreshes the page)
-        //
-        // The complete code:
-        //
-        //   boolean success = userDao.insertUser(user);
-        //
-        //   if (!success) {
-        //       request.setAttribute("error", "Username or email already exists.");
-        //       request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-        //              .forward(request, response);
-        //       return;
-        //   }
-        //
-        //   response.sendRedirect(request.getContextPath() + "/login");
-        //
-        // ============================================================
-        boolean success = userDao.insertUser(user);
-
-        if (!success) {
-            request.setAttribute("error", "Username or email already exists.");
-            request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-                   .forward(request, response);
-            return;
-        }
-
-        response.sendRedirect(request.getContextPath() + "/login");
+        // TODOs 8-10: Validate, hash password, insert user
     }
 }
