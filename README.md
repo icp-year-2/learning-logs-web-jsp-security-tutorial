@@ -368,8 +368,13 @@ mvn clean package cargo:run
 
 - First run downloads Tomcat automatically (~30 seconds)
 - Wait for: `Tomcat 10.x Embedded is started`
-- Visit `http://localhost:8080/learning-logs/register`
+- Visit `http://localhost:9090/learning-logs/register`
 - Press `Ctrl+C` to stop the server
+
+> **Port note:** The default port is **9090** (not 8080) to avoid conflicts with other apps. If 9090 is also in use, override it:
+> ```
+> mvn clean package cargo:run -Dcargo.servlet.port=9191
+> ```
 
 > **Note:** Every time you change Java code, stop the server (`Ctrl+C`) and run `mvn clean package cargo:run` again.
 
